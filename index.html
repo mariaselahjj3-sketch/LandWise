@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LandWise: know your land before you buy</title>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 46l14-8h34l-10 14H6z" fill="#c4622d" stroke="#f6ead7" stroke-width="2"/><path d="M32 5c-7 0-12 5-12 11 0 8 12 22 12 22s12-14 12-22c0-6-5-11-12-11z" fill="#f3efe3"/><circle cx="32" cy="16" r="4.5" fill="#3b2a1e"/><path d="M52 12a15 15 0 0 1 4 14M56 26l-5-3M56 26l2-6" stroke="#f0a35e" stroke-width="3"/></svg>
+    <div><h1>LandWise</h1><p>Know your land before you buy.</p></div>
+  </div>
+</header>
+<main>
+  <section class="find">
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="coords">Coordinates</button>
+      <button data-tab="pin">Postal code</button>
+    </div>
+    <div id="tab-coords" class="row">
+      <input id="lat" inputmode="decimal" placeholder="Latitude, e.g. 9.0">
+      <input id="lon" inputmode="decimal" placeholder="Longitude, e.g. 76.9">
+      <button id="setc">Place pin</button>
+    </div>
+    <div id="tab-pin" class="row" hidden>
+      <input id="pincode" placeholder="Postal code, e.g. 686001">
+      <input id="ctry" placeholder="Country (optional)">
+      <button id="setp">Find area</button>
+    </div>
+    <p id="where" class="hint">Click the map, type coordinates, or search a postal code. Drag the pin to fine-tune.</p>
+    <div id="map"></div>
+    <button id="go" class="primary" disabled>Get land report</button>
+  </section>
+  <section id="out" hidden>
+    <div id="summary" class="summary">Working…</div>
+    <div id="tiles" class="tiles"></div>
+    <div id="detail" class="detail" hidden><button id="back" class="ghost">← Back to all topics</button><h2 id="dtitle"></h2><div id="dbody"></div></div>
+    <div class="askbox"><h2>Ask about this land <span id="b3"></span></h2>
+      <div class="row"><input id="q" placeholder="e.g. Is the soil good for farming?"><button id="ask">Ask</button></div>
+      <div id="ans" class="ai"></div></div>
+    <p class="hint">LandWise is only for checking information. It does not buy, sell or list land. Indicative only: not a survey, legal or valuation report. Soil, rain and elevation data cover roughly 100 to 250 m around the point. "No records found" means the source answered and had none; it does not prove nothing happened.</p>
+    <p class="hint">Data credits: Open-Meteo (CC BY 4.0), OpenStreetMap contributors (ODbL), USGS, NASA, ISRIC SoilGrids (CC BY 4.0), World Bank ThinkHazard!.</p>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
