@@ -11,7 +11,7 @@ const app = initializeApp({
   apiKey: env.VITE_FB_API_KEY, authDomain: env.VITE_FB_AUTH_DOMAIN,
   projectId: env.VITE_FB_PROJECT_ID, appId: env.VITE_FB_APP_ID,
 });
-self.FIREBASE_APPCHECK_DEBUG_TOKEN = true; // prints a debug token in the browser console
+self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN || true;
 initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("debug-placeholder"), isTokenAutoRefreshEnabled: true });
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 const localModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE });
